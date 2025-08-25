@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ERPmedia — Facem binele vizibil</title>
+  <link rel="stylesheet" href="style.css?v=10">
+  <meta name="description" content="Prima agenție de publicitate AI cu statut de unitate protejată. Transformați obligația legală într-o campanie care atinge inimile.">
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+</head>
+<body>
+
+
+<header class="site-header">
+  <div class="container nav">
+
+    <!-- Toggle mobil (checkbox hack) -->
+    <input type="checkbox" id="nav-toggle" />
+    <label class="hamburger" for="nav-toggle" aria-label="Deschide meniul" role="button">
+      <span></span>
+    </label>
+
+    <!-- Logo colț pentru mobil/tabletă -->
+    <a href="index.html" class="corner-logo" aria-label="ERPmedia">
+      <img src="images/logo-bineai.png" alt="ERPmedia Logo">
+    </a>
+
+    <!-- Navigație principală -->
+    <nav aria-label="Navigație principală" class="nav-group">
+      <ul class="nav-primary">
+        <li><a href="index.html" aria-current="page">Acasă</a></li>
+        <li><a href="despre.html">Despre</a></li>
+        <li><a href="abonamente.html">Abonamente</a></li>
+        <li><a href="institutii.html">Instituții</a></li>
+        <li><a href="companii.html">Companii</a></li>
+        <li><a href="avantaje.html">Avantaje</a></li>
+        <li><a href="de-ce-noi.html">De ce noi?</a></li>
+        <li><a href="informatii-legale.html">Informații legale</a></li>
+        <li><a class="cta" href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- Titlul mare sub header -->
+<div class="site-title">
+  <!-- pe desktop păstrăm logo lângă titlu; pe mobil/tabletă îl ascundem (avem corner-logo) -->
+  <img src="images/logo-bineai.png" alt="ERPmedia Logo">
+  <span>ERPmedia • Unitate Protejată</span>
+</div>
+
+<main>
+  <section class="hero" id="hero">
+    <!-- LOGO-URI mari din hero — ascunse pe telefon & tabletă -->
+    <img src="images/logo1.png" alt="" class="hero-logo left" aria-hidden="true">
+    <img src="images/logo2.png" alt="" class="hero-logo right" aria-hidden="true">
+
+    <div class="container">
+      <h1>
+        Transformați o cheltuială într-o investiție.  
+        <span class="stroke">Cu dublu <span class="align-i">i</span>mpact.</span>
+      </h1>
+
+      <p class="lead">Suntem prima unitate protejată specializată în publicitate, unde creativitatea persoanelor cu dizabilități este amplificată de <strong>Inteligența Artificială.</strong> <br>Oferim un avantaj unic: transformăm obligațiile legale în <strong>servicii de publicitate creative</strong>, cu mesaje care educă, inspiră și apropie oamenii. </p>
+      <div class="cta-row">
+        <a class="btn" href="despre.html">Aflați mai multe</a>
+        <a class="btn ghost" href="#harta">Intrați pe Harta Binelui</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid cards">
+      <article class="card">
+        <span class="badge">De ce existăm</span>
+        <h2>O obligație legală poate deveni o punte către comunitate</h2>
+        <p>
+          În loc să se piardă într-un buget, contribuția dumneavoastră poate prinde viață în campanii care ajung la oameni — părinți, copii, bunici.  
+          În fiecare mesaj se poate aprinde o scânteie de bine.
+        </p>
+      </article>
+      <article class="card">
+        <span class="badge">Cum lucrăm</span>
+        <h2>Oameni care simt, inteligență artificială care muncește</h2>
+        <p>
+          Amplificăm creativitatea umană cu puterea AI. Echipa noastră oferă intuiția și viziunea, iar tehnologia ne permite să executăm și să testăm la o scară imposibil de atins altfel.  
+          Rezultatul: comunicare cu impact, creată de oameni pentru oameni.
+        </p>
+      </article>
+      <article class="card">
+        <span class="badge">Unitate protejată</span>
+        <h2>Împreună, creăm oportunități</h2>
+        <p>
+          Fiecare colaborare deschide o ușă și oferă o șansă. O parte valoroasă a echipei noastre este formată din profesioniști cu dizabilități, iar fiecare proiect le oferă ocazia de a-și demonstra talentul.  
+          Astfel, facem împreună un pas înainte — pentru brandul dumneavoastră, pentru comunitate, pentru noi toți.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- CALCULATOR FOND HANDICAP (acordeon) -->
+  <section class="section" id="calc-fond">
+    <div class="container">
+      <details class="calc-accordion">
+        <summary>Calculator Fond Handicap — aflați cât plătiți la stat și cât puteți direcționa către ERPmedia</summary>
+
+        <div class="calc-scope">
+          <section class="calc-card" aria-labelledby="calc-title">
+            <h1 id="calc-title">Calculator Fond Handicap</h1>
+            <p class="mini">Introduceți datele. Rezultatele se actualizează automat.</p>
+
+            <form id="calc-form" novalidate>
+              <div class="grid-2">
+                <label class="field">
+                  <span>Număr total angajați</span>
+                  <input type="number" id="total" inputmode="numeric" min="0" step="1" value="0" required>
+                </label>
+
+                <label class="field">
+                  <span>Persoane cu handicap angajate</span>
+                  <input type="number" id="handicap" inputmode="numeric" min="0" step="1" value="0" required>
+                </label>
+              </div>
+
+              <details class="adv">
+                <summary>Setări avansate</summary>
+                <div class="grid-2">
+                  <label class="field">
+                    <span>Salariul minim brut (lei)</span>
+                    <input type="number" id="salmin" inputmode="numeric" min="1" step="1" value="4050">
+                  </label>
+                  <label class="field">
+                    <span>Cotă legală (%)</span>
+                    <input type="number" id="cota" inputmode="decimal" min="0" step="0.01" value="4">
+                  </label>
+                </div>
+              </details>
+            </form>
+
+            <div class="results" aria-live="polite">
+              <div class="pill-row">
+                <span class="pill"><strong>Cotă minimă:</strong> <span id="cotaLabel">4%</span></span>
+                <span class="pill"><strong>Locuri necesare (rotunjit în sus):</strong> <span id="necesar">0</span></span>
+                <span class="pill warn"><strong>Locuri neocupate:</strong> <span id="neocupate">0</span></span>
+              </div>
+
+            <div class="grid-3 result-cards">
+  <article class="result-card">
+    <h3>Opțiunea A — <em>Integral la stat</em></h3>
+    <p class="sum"><span id="stat100">0</span> <small>lei/lună</small></p>
+    <p class="note">Suma întreagă plătită la bugetul de stat pentru locurile neocupate.</p>
+  </article>
+
+  <article class="result-card">
+    <h3>Opțiunea B — <em>50% stat + 50% unitate protejată</em></h3>
+    <p class="sum"><span id="b50">0</span> <small>lei/lună</small></p>
+    <p class="note">Obligația se împarte: jumătate la stat, jumătate prin achiziții de la unități protejate.</p>
+  </article>
+</div>
+              <div class="status" id="statusMsg" role="status"></div>
+              <ul class="bullets">
+                <li>Dacă <strong>&lt; 50</strong> angajați: nu există obligații (legea se aplică de la 50+).</li>
+                <li>Cota minimă este <strong>4%</strong> din total (rotunjire în sus la nr. de persoane).</li>
+                <li>Obligația se calculează lunar, la <strong>salariul minim brut</strong> curent.</li>
+              </ul>
+            </div>
+          </section>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- Incluziune socială -->
+  <section class="section section-incluziune" id="includere">
+    <div class="overlay"></div>
+    <div class="container">
+      <h2>Incluziune socială — sufletul misiunii noastre</h2>
+      <p class="subtitle">
+        Dincolo de tehnologie și campanii, <strong>ERPmedia</strong> înseamnă oameni.
+        Ca <strong>unitate protejată</strong>, deschidem uși și construim punți pentru persoane cu dizabilități sau din medii defavorizate.
+        Fiecare proiect devine o șansă reală la demnitate, recunoaștere și apartenență.
+      </p>
+
+      <div class="grid cards">
+        <article class="card">
+          <span class="badge">Oportunități</span>
+          <h3>Locuri de muncă cu demnitate</h3>
+          <p>Nu oferim doar o poziție, ci un cadru în care talentul fiecăruia poate străluci. Munca devine prilej de creștere, nu prilej de etichetare.</p>
+        </article>
+
+        <article class="card">
+          <span class="badge">Sprijin</span>
+          <h3>Un pas, făcut împreună</h3>
+          <p>Adaptăm procese, instrumente și ritmuri de lucru astfel încât fiecare coleg să-și poată aduce contribuția. Echipe diverse, unite de aceeași misiune: binele făcut vizibil.</p>
+        </article>
+
+        <article class="card">
+          <span class="badge">Impact</span>
+          <h3>Comunități mai puternice</h3>
+          <p>Fiecare campanie reușită este și o poveste de încredere. Alegând ERPmedia, susțineți integrarea, educația și șanse reale pentru oameni care au cea mai mare nevoie de ele.</p>
+        </article>
+      </div>
+
+      <div class="panel" style="margin-top:30px">
+        <h3>De ce contează asta</h3>
+        <p>
+          A fi <strong>unitate protejată</strong> înseamnă să vedem oportunitate acolo unde alții văd limite.  
+          În loc de prejudecăți, oferim șanse reale. În loc de resemnare, oferim încredere.  
+          În loc de separare, alegem colaborarea.
+        </p>
+        <p>
+          Când lucrați cu noi, investiția dumneavoastră creează nu doar campanii de succes, ci și povești de succes.  
+          Astfel, <em>Harta Binelui</em> devine și o hartă a noilor începuturi.
+        </p>
+        <div class="cta-row">
+          <a class="btn" href="despre.html">Cunoașteți povestea noastră</a>
+          <a class="btn ghost" href="#harta">Vedeți Harta Binelui</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="harta">
+    <div class="container">
+      <h2>Harta Binelui</h2>
+      <p class="subtitle">
+        Fiecare punct este o poveste de curaj — companii și instituții care au transformat o cerință legală într-un motor de schimbare.
+      </p>
+
+      <div id="harta-binelui" role="region" aria-label="Harta Binelui"></div>
+    </div>
+  </section>
+
+  <!-- Carduri cu imagini: Instituții & Companii -->
+  <section class="section">
+    <div class="container grid cards">
+      <article class="card bg-image" style="--card-bg: url('images/institutii-bg.jpg');">
+        <span class="badge">Instituții & UAT</span>
+        <h3>Instituții & UAT — Campanii pentru binele comun</h3>
+        <p>
+          De la prevenție la educație și mediu, fiecare campanie înseamnă grijă pentru oameni.  
+          Atunci când sunt făcute cu suflet, ele devin motorul schimbării reale în comunități.
+        </p>
+        <p><a class="btn" href="institutii.html">Soluții pentru instituții</a></p>
+      </article>
+
+      <article class="card bg-image" style="--card-bg: url('images/companii-bg.jpg');">
+        <span class="badge">Companii</span>
+        <h3>Companii — Promovare cu dublu impact</h3>
+        <p>
+          Transformăm obligația legală în campanii care cresc brandul și aduc
+          rezultate măsurabile, în timp ce generează bine social real.
+        </p>
+        <p><a class="btn" href="companii.html">Soluții pentru companii</a></p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer id="contact" class="footer footer-premium">
+  <div class="container">
+    <div class="footer-brand">
+      <h3 class="footer-title">
+        <img src="images/logo-bineai.png" alt="" class="brand-logo-inline" aria-hidden="true">
+        <span>ERPmedia</span>
+      </h3>
+      <p class="mini">Agenție de publicitate condusă de persoane cu dizabilități ajutate de AI • Unitate protejată</p>
+    </div>
+
+    <nav class="footer-nav" aria-label="Linkuri utile">
+      <a href="index.html" aria-current="page">Acasă</a>
+      <a href="despre.html">Despre</a>
+      <a href="abonamente.html">Abonamente</a>
+      <a href="institutii.html">Instituții</a>
+      <a href="companii.html">Companii</a>
+      <a href="avantaje.html">Avantaje</a>
+      <a href="de-ce-noi.html">De ce noi?</a>
+      <a href="informatii-legale.html">Informații legale</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="footer-bottom">
+      <div class="contact">
+        <a href="mailto:contact@bine.ai">contact@bine.ai</a>
+      </div>
+      <div class="social">
+        <a href="#" aria-label="LinkedIn">LinkedIn</a>
+        <a href="#" aria-label="Facebook">Facebook</a>
+        <a href="#" aria-label="Instagram">Instagram</a>
+        <a href="#" aria-label="TikTok">TikTok</a>
+      </div>
+      <p class="mini">© 2025 ERPmedia. Toate drepturile rezervate.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Leaflet JS -->
+<script
+  src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+  crossorigin=""
+></script>
+
+<!-- Inițializare Harta Binelui + Calculator -->
+<script type="module">
+  import { clienti } from "./clienti.js";
+
+  /* ===== HARTA BINELUI ===== */
+  const ROMANIA_BOUNDS = L.latLngBounds([43.6,20.2],[48.3,29.7]);
+  const map = L.map('harta-binelui',{
+    scrollWheelZoom:true, zoomControl:true, worldCopyJump:false,
+    maxBounds:ROMANIA_BOUNDS, maxBoundsViscosity:1.0
+  }).setView([45.9432,25.0],6);
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    maxZoom:18, noWrap:true, attribution:'&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  map.setMinZoom(6); map.setMaxZoom(12);
+
+  const icon = L.icon({
+    iconUrl:'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
+    shadowUrl:'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+    iconSize:[25,41], iconAnchor:[12,41], popupAnchor:[1,-28], shadowSize:[41,41]
+  });
+
+  const bounds = [];
+  (clienti||[]).forEach(c=>{
+    if(typeof c.lat!=='number'||typeof c.lng!=='number') return;
+    const pt = L.latLng(c.lat,c.lng);
+    if(!ROMANIA_BOUNDS.contains(pt)) return;
+
+    const marker = L.marker(pt,{icon}).addTo(map);
+    const adresa = c.adresa ? `<br/><span style="opacity:.75">${c.adresa}</span>`:'';
+    const logo = c.logo ? `<div style="margin:.5rem 0 .25rem">
+      <img src="${c.logo}" alt="Logo ${c.nume}" style="max-width:160px; max-height:48px; object-fit:contain"/>
+    </div>`:'';
+
+    marker.bindPopup(`
+      <div style="min-width:240px">
+        ${logo}
+        <strong style="font-size:1.05rem">${c.nume}</strong><br/>
+        <span style="opacity:.85">${c.tip||""}</span>
+        ${adresa}<br/>
+        ${c.url ? `<a href="${c.url}" aria-label="Deschide pagina pentru ${c.nume}">Prezentarea &rarr;</a>`:''}
+      </div>
+    `);
+    bounds.push(pt);
+  });
+
+  if(bounds.length===1){ map.setView(bounds[0], Math.max(map.getMinZoom(),11)); }
+  else if(bounds.length>1){
+    const dataBounds = L.latLngBounds(bounds);
+    const fit = ROMANIA_BOUNDS.intersection(dataBounds) || ROMANIA_BOUNDS;
+    map.fitBounds(fit,{padding:[40,40]});
+  }
+
+  map.on('drag',()=>map.panInsideBounds(ROMANIA_BOUNDS,{animate:false}));
+  map.on('zoomend',()=>map.panInsideBounds(ROMANIA_BOUNDS,{animate:false}));
+</script>
+
+<!-- Scriptul calculatorului (variantă cu un singur card B) -->
+<script>
+(function(){
+  const $ = (id) => document.getElementById(id);
+
+  // Inputuri
+  const totalEl    = $("total");
+  const handicapEl = $("handicap");
+  const salminEl   = $("salmin");
+  const cotaEl     = $("cota");
+
+  // Outputuri
+  const necesarEl  = $("necesar");
+  const neocupEl   = $("neocupate");
+  const stat100El  = $("stat100");
+  const b50El      = $("b50");          // un singur element pentru opțiunea B
+  const statusEl   = $("statusMsg");
+  const cotaLabel  = $("cotaLabel");
+
+  const fmt = (n) => (Math.round(n)).toLocaleString("ro-RO");
+
+  function calc(){
+    let total    = parseInt(totalEl?.value || 0, 10);
+    let handicap = parseInt(handicapEl?.value || 0, 10);
+    let salmin   = parseInt(salminEl?.value || 4050, 10);
+    let cotaPct  = parseFloat(cotaEl?.value || 4);
+
+    // Sanitizare
+    if (!Number.isFinite(total)   || total   < 0) { total = 0; if(totalEl) totalEl.value = 0; }
+    if (!Number.isFinite(handicap)|| handicap< 0) { handicap = 0; if(handicapEl) handicapEl.value = 0; }
+    if (handicap > total)                               { handicap = total; if(handicapEl) handicapEl.value = total; }
+    if (!Number.isFinite(salmin)  || salmin  < 1) { salmin = 4050; if(salminEl) salminEl.value = 4050; }
+    if (!Number.isFinite(cotaPct) || cotaPct < 0){ cotaPct = 4;    if(cotaEl)    cotaEl.value    = 4; }
+
+    if (cotaLabel) cotaLabel.textContent = `${cotaPct}%`;
+
+    // Sub 50 angajați => fără obligații
+    if (total < 50) {
+      if(necesarEl) necesarEl.textContent = "0";
+      if(neocupEl)  neocupEl.textContent  = "0";
+      if(stat100El) stat100El.textContent = "0";
+      if(b50El)     b50El.textContent     = "0";
+      if(statusEl){
+        statusEl.textContent = "Sub 50 angajați: nu aveți obligații conform Legii 448/2006.";
+        statusEl.className   = "status ok";
+      }
+      return;
+    }
+
+    // Cota legală: 4% (sau cota introdusă), rotunjit în sus
+    const necesar   = Math.ceil(total * (cotaPct/100));
+    const neocupate = Math.max(0, necesar - handicap);
+
+    if(necesarEl) necesarEl.textContent = necesar.toString();
+    if(neocupEl)  neocupEl.textContent  = neocupate.toString();
+
+    // Cota îndeplinită => 0/0
+    if (neocupate === 0) {
+      if(stat100El) stat100El.textContent = "0";
+      if(b50El)     b50El.textContent     = "0";
+      if(statusEl){
+        statusEl.textContent = "Cota minimă este îndeplinită — nu aveți sume de achitat.";
+        statusEl.className   = "status ok";
+      }
+      return;
+    }
+
+    // Obligație totală (lunar)
+    const obligatieTotala = neocupate * salmin;
+    const jumatate        = obligatieTotala / 2;
+
+    // Opțiunea A: integral la stat
+    if(stat100El) stat100El.textContent = fmt(obligatieTotala);
+
+    // Opțiunea B: un singur card care arată jumătatea (50%)
+    if(b50El) b50El.textContent = fmt(jumatate);
+
+    if(statusEl){
+      statusEl.textContent =
+        `Obligație pentru ${neocupate} loc${neocupate===1?"":"uri"} neocupat${neocupate===1?"":"e"} — ` +
+        `total ~ ${fmt(obligatieTotala)} lei/lună. ` +
+        `(A: integral la stat • B: ${fmt(jumatate)} lei stat + ${fmt(jumatate)} lei unitate protejată)`;
+      statusEl.className = "status warn";
+    }
+  }
+
+  // Recalculează la orice schimbare
+  ["input","change"].forEach(ev=>{
+    ["total","handicap","salmin","cota"].forEach(id=>{
+      const el = document.getElementById(id);
+      if(el) el.addEventListener(ev, calc);
+    });
+  });
+
+  // Inițializare
+  document.addEventListener("DOMContentLoaded", calc);
+  calc();
+})();
+</script>
+
+
+</body>
+</html>

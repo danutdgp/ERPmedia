@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculator Fond Handicap — ERPmedia</title>
+  <meta name="description" content="Calculează corect obligațiile lunare: integral la stat sau 50/50 (stat + unitate protejată), conform cotei legale de 4%.">
+  <link rel="stylesheet" href="calcul.css?v=2">
+</head>
+<body>
+
+<main class="wrap">
+  <section class="calc-card" aria-labelledby="calc-title">
+    <h1 id="calc-title">Calculator Fond Handicap</h1>
+    <p class="mini">Introduceți datele. Rezultatele se actualizează automat.</p>
+
+    <form id="calc-form" novalidate>
+      <div class="grid-2">
+        <label class="field">
+          <span>Număr total angajați</span>
+          <input type="number" id="total" inputmode="numeric" min="0" step="1" value="0" required>
+        </label>
+
+        <label class="field">
+          <span>Persoane cu handicap angajate</span>
+          <input type="number" id="handicap" inputmode="numeric" min="0" step="1" value="0" required>
+        </label>
+      </div>
+
+      <details class="adv">
+        <summary>Setări avansate</summary>
+        <div class="grid-2">
+          <label class="field">
+            <span>Salariul minim brut (lei)</span>
+            <input type="number" id="salmin" inputmode="numeric" min="1" step="1" value="4050">
+          </label>
+          <label class="field">
+            <span>Cotă legală (%)</span>
+            <input type="number" id="cota" inputmode="decimal" min="0" step="0.01" value="4">
+          </label>
+        </div>
+      </details>
+    </form>
+
+    <div class="results" aria-live="polite">
+      <div class="pill-row">
+        <span class="pill"><strong>Cotă minimă:</strong> <span id="cotaLabel">4%</span></span>
+        <span class="pill"><strong>Locuri necesare (rotunjit în sus):</strong> <span id="necesar">0</span></span>
+        <span class="pill warn"><strong>Locuri neocupate:</strong> <span id="neocupate">0</span></span>
+      </div>
+
+      <div class="grid-3 result-cards">
+        <article class="result-card">
+          <h3>Opțiunea A — <em>Integral la stat</em></h3>
+          <p class="sum"><span id="stat100">0</span> <small>lei/lună</small></p>
+          <p class="note">Suma întreagă plătită la bugetul de stat pentru locurile neocupate.</p>
+        </article>
+
+        <article class="result-card">
+          <h3>Opțiunea B — <em>50% stat</em></h3>
+          <p class="sum"><span id="stat50">0</span> <small>lei/lună</small></p>
+          <p class="note">Jumătate din obligație achitată la stat.</p>
+        </article>
+
+        <article class="result-card">
+          <h3>Opțiunea B — <em>50% unitate protejată</em></h3>
+          <p class="sum"><span id="up50">0</span> <small>lei/lună</small></p>
+          <p class="note">Valoare disponibilă pentru achiziții de la o unitate protejată autorizată.</p>
+        </article>
+      </div>
+
+      <div class="status" id="statusMsg" role="status"></div>
+      <ul class="bullets">
+        <li>Dacă <strong>&lt; 50</strong> angajați: nu există obligații (legea se aplică de la 50+).</li>
+        <li>Cota minimă este <strong>4%</strong> din total (rotunjire în sus la nr. de persoane).</li>
+        <li>Obligația se calculează lunar, la <strong>salariul minim brut</strong> curent.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  const $ = (id) => document.getElementById(id);
+  const totalEl   = $("total");
+  const handicapEl= $("handicap");
+  const salminEl  = $("salmin");
+  const cotaEl    = $("cota");
+
+  const necesarEl = $("necesar");
+  const neocupEl  = $("neocupate");
+  const stat100El = $("stat100");
+  const stat50El  = $("stat50");
+  const up50El    = $("up50");
+  const statusEl  = $("statusMsg");
+  const cotaLabel = $("cotaLabel");
+
+  const fmt = (n) => (Math.round(n)).toLocaleString("ro-RO");
+
+  function calc(){
+    let total    = parseInt(totalEl.value || 0, 10);
+    let handicap = parseInt(handicapEl.value || 0, 10);
+    let salmin   = parseInt(salminEl.value || 4050, 10);
+    let cotaPct  = parseFloat(cotaEl.value || 4);
+
+    if (total < 0) { total = 0; totalEl.value = 0; }
+    if (handicap < 0) { handicap = 0; handicapEl.value = 0; }
+    if (handicap > total) { handicap = total; handicapEl.value = total; }
+    if (salmin < 1 || !Number.isFinite(salmin)) { salmin = 4050; salminEl.value = 4050; }
+    if (!Number.isFinite(cotaPct) || cotaPct < 0) { cotaPct = 4; cotaEl.value = 4; }
+
+    cotaLabel.textContent = `${cotaPct}%`;
+
+    // Sub 50 angajați: nu există obligații
+    if (total < 50) {
+      necesarEl.textContent = "0";
+      neocupEl.textContent  = "0";
+      stat100El.textContent = "0";
+      stat50El.textContent  = "0";
+      up50El.textContent    = "0";
+      statusEl.textContent  = "Sub 50 angajați: nu aveți obligații conform Legii 448/2006.";
+      statusEl.className    = "status ok";
+      return;
+    }
+
+    const necesar   = Math.ceil(total * (cotaPct/100));
+    const neocupate = Math.max(0, necesar - handicap);
+
+    necesarEl.textContent = necesar.toString();
+    neocupEl.textContent  = neocupate.toString();
+
+    if (neocupate === 0) {
+      stat100El.textContent = "0";
+      stat50El.textContent  = "0";
+      up50El.textContent    = "0";
+      statusEl.textContent  = "Cota minimă este îndeplinită — nu aveți sume de achitat.";
+      statusEl.className    = "status ok";
+      return;
+    }
+
+    const obligatieTotala = neocupate * salmin;
+    const jumatate        = obligatieTotala / 2;
+
+    stat100El.textContent = fmt(obligatieTotala);
+    stat50El.textContent  = fmt(jumatate);
+    up50El.textContent    = fmt(jumatate);
+
+    statusEl.textContent = `Obligație pentru ${neocupate} loc${neocupate===1?"":"uri"} neocupat${neocupate===1?"":"e"} — total ~ ${fmt(obligatieTotala)} lei/lună (Opțiunea A: integral la stat; Opțiunea B: ${fmt(jumatate)} stat + ${fmt(jumatate)} unitate protejată).`;
+    statusEl.className   = "status warn";
+  }
+
+  ["input","change"].forEach(ev=>{
+    totalEl.addEventListener(ev, calc);
+    handicapEl.addEventListener(ev, calc);
+    salminEl.addEventListener(ev, calc);
+    cotaEl.addEventListener(ev, calc);
+  });
+
+  // init
+  calc();
+})();
+</script>
+
+</body>
+</html>

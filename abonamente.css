@@ -1,0 +1,751 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Inter:wght@300;400;600;700&display=swap');
+
+/* =========================
+   Variabile (paletă + tipografie)
+   ========================= */
+:root {
+  --logo-bottom: -120px;
+  --logo-right-nudge: -12px;
+
+  --bg: #16323c;
+  --panel: #1d3f4be6;
+  --panel-soft: #224a58cc;
+  --text: #f3f8fa;
+  --muted: #c0d1d6;
+  --primary: #e2c483;
+  --primary-2: #4fb0c6;
+  --accent: #7ec69a;
+  --danger: #d46a6a;
+  --radius: 20px;
+  --shadow: 0 18px 50px rgba(0,0,0,.45);
+
+  --p-min: 1.05rem;
+  --p-max: 1.25rem;
+  --p-line: 1.8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+body.page-abonamente {
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto;
+  color: var(--text);
+  background:
+    radial-gradient(1400px 900px at 0% -10%, #205063 0%, transparent 70%),
+    radial-gradient(1200px 800px at 120% 20%, #183a45 0%, transparent 65%),
+    linear-gradient(180deg, #16323c, #0f242c);
+  min-height: 100vh;
+  line-height: 1.6;
+  position: relative;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* =========================
+   Header — desktop
+   ========================= */
+header.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  backdrop-filter: blur(10px);
+  background: linear-gradient(180deg, rgba(15,19,24,.85), rgba(15,19,24,.55));
+  border-bottom: 1px solid #ffffff14;
+  box-shadow: 0 8px 26px rgba(0,0,0,.35);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 0;
+}
+
+nav ul {
+  display: flex;
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  color: var(--text);
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 14px;
+  transition: .2s ease;
+  font-weight: 600;
+  font-size: .95rem;
+}
+
+nav a:hover {
+  background: #ffffff10;
+  transform: translateY(-2px);
+}
+
+/* CTA desktop */
+.cta {
+  color: #1a1f25;
+  background: linear-gradient(90deg, #e2c483, #b8944b);
+  border: 0;
+  border-radius: 14px;
+  font-weight: 700;
+  box-shadow: 0 10px 28px rgba(226,196,131,.18),
+              0 6px 18px rgba(184,148,75,.15);
+}
+
+.cta:hover {
+  background: linear-gradient(90deg, #f3da9a, #caa24c);
+  box-shadow: 0 12px 28px rgba(226,196,131,.25),
+              0 8px 20px rgba(184,148,75,.2);
+  color: #0e1217;
+}
+
+/* în header nu afișăm brand text (titlul e sub header) */
+.site-header .brand {
+  display: none !important;
+}
+
+/* ===== Logo colț (mobil/tabletă) ===== */
+.corner-logo {
+  display: none;
+}
+
+.corner-logo img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.35);
+}
+
+/* ===== Hamburger (checkbox hack) ===== */
+#nav-toggle {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hamburger {
+  display: none;
+}
+
+/* =========================
+   Titlul site-ului sub header
+   ========================= */
+.site-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 30px auto 20px;
+  text-align: center;
+}
+
+.site-title img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 16px rgba(0,0,0,.45));
+}
+
+.site-title span {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.8rem, 1.2rem + 2vw, 2.6rem);
+  letter-spacing: .5px;
+  background: linear-gradient(90deg,#f3e3b8,#e2c483,#caa24c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 2px 6px rgba(0,0,0,.25);
+}
+
+/* =========================
+   Butoane reutilizabile
+   ========================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 16px;
+  text-decoration: none;
+  font-weight: 800;
+  color: #1a1f25;
+  background: #f5f7f9;
+  transition: .2s ease;
+  border: 1px solid #ffffff33;
+  box-shadow: var(--shadow);
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid #ffffff33;
+}
+
+.btn.ghost:hover {
+  background: #ffffff10;
+}
+
+.btn.primary {
+  color: #1a1f25;
+  background: linear-gradient(90deg, var(--primary), #caa24c);
+  border: 0;
+  box-shadow: 0 12px 30px rgba(226,196,131,.22),
+              0 8px 22px rgba(0,0,0,.25);
+}
+
+/* =========================
+   Secțiuni
+   ========================= */
+.section {
+  padding: 70px 0;
+}
+
+.section h2 {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(26px, 3.4vw, 38px);
+  margin: 0 0 12px;
+  letter-spacing: .2px;
+  color: #e6d6a7;
+}
+
+.section .subtitle {
+  font-weight: 400;
+  opacity: .95;
+  font-size: clamp(1.05rem, 0.95rem + 0.6vw, 1.2rem);
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+/* =========================
+   Pricing Cards (imagini full-card)
+   ========================= */
+.pricing {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.grid.pricing .card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  isolation: isolate;
+  border: 1px solid #ffffff1f;
+  box-shadow: 0 12px 30px rgba(0,0,0,.35);
+  padding: 22px;
+  transition: .25s;
+}
+
+.grid.pricing .card::after {
+  content: none !important;
+}
+
+.grid.pricing .card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.75)),
+    var(--pack-bg) center/cover no-repeat;
+  transition: transform .35s ease, filter .35s ease, opacity .35s ease;
+}
+
+.grid.pricing .card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.grid.pricing .card:nth-child(1) {
+  --pack-bg: url("images/pachet-start.jpg");
+}
+
+.grid.pricing .card:nth-child(2) {
+  --pack-bg: url("images/pachet-business.jpg");
+}
+
+.grid.pricing .card:nth-child(3) {
+  --pack-bg: url("images/pachet-premium.jpg");
+}
+
+.grid.pricing .card:hover::before {
+  transform: scale(1.03);
+  filter: saturate(1.05) contrast(1.08);
+  opacity: .98;
+}
+
+.grid.pricing .card.highlight::before {
+  background:
+    linear-gradient(180deg, rgba(226,196,131,.12), rgba(0,0,0,.65)),
+    var(--pack-bg) center/cover no-repeat;
+}
+
+.card .price {
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: .3px;
+  color: var(--primary);
+}
+
+.card .tagline {
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #ffffff14;
+  border: 1px solid #ffffff22;
+  font-weight: 700;
+  font-size: .75rem;
+  letter-spacing: .3px;
+}
+
+.list {
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  margin: .45rem 0;
+}
+
+/* =========================
+   Panou info
+   ========================= */
+.panel {
+  background: linear-gradient(180deg, #141b24, #141b24cc);
+  border: 1px solid #ffffff20;
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+
+.small {
+  font-size: .95rem;
+  color: var(--muted);
+}
+
+/* =========================
+   Watermark "ERPmedia"
+   ========================= */
+.page-abonamente::before {
+  content: "ERPmedia";
+  position: fixed;
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 900;
+  font-size: clamp(6rem, 15vw, 22rem);
+  letter-spacing: .06em;
+  white-space: nowrap;
+  background: linear-gradient(90deg, #e2c483, #4fb0c6, #7ec69a);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  opacity: .12;
+  pointer-events: none;
+  z-index: 0;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.35);
+}
+
+.page-abonamente main,
+.page-abonamente footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================
+   Footer premium (identic pe toate paginile)
+   ========================= */
+.footer {
+  padding: 0;
+  background: transparent;
+  border-top: none;
+}
+
+.footer-premium {
+  padding: 50px 0 30px;
+  background: linear-gradient(180deg, rgba(15,19,24,.35), rgba(15,19,24,.85));
+  border-top: 1px solid #ffffff14;
+  color: var(--text);
+  text-align: center;
+}
+
+/* Titlu brand + logo inline */
+.footer-title {
+  margin: 0 0 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 1.28rem;
+  font-weight: 900;
+  letter-spacing: .2px;
+  color: var(--primary);
+}
+
+.brand-logo-inline {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  object-fit: contain;
+  background: #0f1318;
+  box-shadow: 0 4px 12px rgba(0,0,0,.35);
+}
+
+.footer-brand {
+  margin-bottom: 22px;
+}
+
+.footer-brand .mini {
+  margin: 2px 0 0;
+  opacity: .8;
+}
+
+/* Navigație footer */
+.footer-nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.footer-nav a {
+  font-weight: 600;
+  font-size: .95rem;
+  color: var(--text);
+  opacity: .85;
+  text-decoration: none;
+  transition: .2s;
+}
+
+.footer-nav a:hover {
+  opacity: 1;
+  color: var(--primary);
+}
+
+/* linkuri footer fără underline/mov */
+.footer a,
+.footer a:visited {
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* Contact + social + copyright */
+.footer-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-bottom .contact a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-weight: 800;
+  color: #1a1f25;
+  background: linear-gradient(90deg, var(--primary), #caa24c);
+  box-shadow: 0 10px 24px rgba(226,196,131,.20);
+  transition: .2s ease;
+}
+
+.footer-bottom .contact a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(226,196,131,.28);
+}
+
+/* Social icons */
+.footer-bottom .social {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.footer-bottom .social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #ffffff12;
+  border: 1px solid #ffffff1f;
+  opacity: .9;
+  transition: .2s ease;
+}
+
+.footer-bottom .social a:hover {
+  opacity: 1;
+  color: #e2c483;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,.25);
+}
+
+/* Copyright */
+.footer-bottom .mini {
+  margin-top: 6px;
+  opacity: .6;
+  font-size: .85rem;
+}
+/* =========================
+   MEDIA QUERY – drawer PASTILĂ (mobil & landscape)
+   ========================= */
+
+/* Desktop centrat */
+@media (min-width:981px) {
+  .page-abonamente .site-header .nav {
+    justify-content: center !important;
+  }
+
+  .page-abonamente .site-header .nav-group .nav-primary,
+  .page-abonamente header.site-header nav ul {
+    justify-content: center !important;
+  }
+}
+
+/* Tabletă portret */
+@media (max-width:1024px) {
+  .pricing {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+}
+
+/* Mobil & tabletă – drawer */
+@media (max-width:980px) {
+  header.site-header {
+    background: transparent !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+    z-index: 2147483002;
+  }
+
+  .nav {
+    padding: 0 !important;
+    min-height: 0;
+  }
+
+  .hamburger {
+    position: fixed !important;
+    right: 12px;
+    top: 12px;
+    z-index: 2147483003;
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: var(--panel);
+    border: 1px solid rgba(226,196,131,.35);
+    box-shadow: 0 6px 18px rgba(0,0,0,.25);
+    cursor: pointer;
+    transition: .2s ease;
+  }
+
+  .hamburger:hover {
+    transform: translateY(-1px);
+  }
+
+  .hamburger:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  .hamburger span,
+  .hamburger::before,
+  .hamburger::after {
+    content: "";
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--primary);
+    border-radius: 2px;
+    transition: transform .28s ease,
+                opacity .2s ease;
+  }
+
+  .hamburger::before {
+    transform: translateY(-7px);
+  }
+
+  .hamburger::after {
+    transform: translateY(7px);
+  }
+
+  .corner-logo {
+    display: inline-flex;
+    position: fixed;
+    left: 12px;
+    top: 12px;
+    z-index: 2147483003;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Drawer – fundal OPAC ca sus, pastile late, scroll intern */
+  header.site-header nav {
+    position: fixed !important;
+    inset: 0 0 0 auto;
+    right: -100% !important;
+    width: min(86vw, 420px);
+    height: 100svh;
+    height: 100dvh;
+    min-height: 100vh;
+    background: #0f1c22 !important; /* OPAC, fără albastru deschis */
+    border-left: none !important;
+    box-shadow: -16px 0 44px rgba(0,0,0,.65) !important;
+    padding: calc(env(safe-area-inset-top, 0px) + 76px) 18px 24px; /* loc sub hamburger */
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 2147483001 !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+
+  header.site-header nav ul {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  header.site-header nav ul li > a {
+    display: block !important;
+    width: 100% !important;
+    padding: 16px 16px !important;
+    border-radius: 14px !important;
+    background: rgba(255,255,255,.06) !important;
+    border: 1px solid rgba(255,255,255,.14) !important;
+    color: var(--text) !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    transition: background .2s ease,
+                transform .2s ease !important;
+  }
+
+  header.site-header nav ul li > a:hover {
+    background: rgba(255,255,255,.10) !important;
+    transform: translateY(-2px);
+  }
+
+  header.site-header nav ul li > a[aria-current="page"] {
+    background: rgba(255,255,255,.12) !important;
+    border-color: rgba(255,255,255,.22) !important;
+  }
+
+  header.site-header nav ul li > a.cta {
+    background: linear-gradient(90deg, #e2c483, #b8944b) !important;
+    border: 0 !important;
+    color: #1a1f25 !important;
+    box-shadow: 0 10px 28px rgba(226,196,131,.18),
+                0 6px 18px rgba(184,148,75,.15) !important;
+  }
+
+  /* Deschidere + backdrop + no-scroll */
+  #nav-toggle:checked ~ nav {
+    right: 0 !important;
+  }
+
+  #nav-toggle:checked ~ nav::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+    z-index: -1;
+  }
+
+  body:has(#nav-toggle:checked) {
+    overflow: hidden;
+    touch-action: none;
+  }
+
+  /* Titlul: sub colțuri pe mobil */
+  .site-title img {
+    display: none;
+  }
+
+  .site-title {
+    margin: 48px auto 16px !important;
+    padding-top: 8px;
+  }
+
+  /* Footer: ascundem DOAR pe mobil nav-ul de pagini */
+  .footer-nav {
+    display: none !important;
+  }
+}
+
+/* Sub 760px */
+@media (max-width:760px) {
+  .card {
+    padding: 18px;
+  }
+}
+
+/* Landscape: drawer mai lat + scroll intern */
+@media (max-width:980px) and (orientation:landscape) {
+  header.site-header nav {
+    width: min(78vw, 520px) !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+/* Evidențiere meniu desktop & mobil pentru pagina curentă */
+.nav-group a[aria-current="page"]:not(.cta) {
+  color: var(--text);                        /* rămâne alb */
+  background: rgba(255,255,255,0.14);        /* fundal subtil */
+  border: 1px solid rgba(255,255,255,0.28);  /* contur discret */
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.05);
+  text-shadow: 0 1px 0 rgba(0,0,0,.25);
+  font-weight: 700;
+}
+
+/* Menține evidențierea și la hover/focus */
+.nav-group a[aria-current="page"]:not(.cta):hover,
+.nav-group a[aria-current="page"]:not(.cta):focus-visible {
+  color: var(--text);
+  background: rgba(255,255,255,0.18);
+  border-color: rgba(255,255,255,0.32);
+  transform: translateY(-2px);
+}

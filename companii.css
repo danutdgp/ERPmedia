@@ -1,0 +1,422 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&family=Inter:wght@300;400;600;700&display=swap');
+
+/* =========================
+   1) Variabile & bază
+   ========================= */
+:root{
+  --bg:#16323c;
+  --panel:#1d3f4be6;
+  --panel-soft:#224a58cc;
+  --text:#f3f8fa;
+  --muted:#c0d1d6;
+  --primary:#e2c483;
+  --accent:#7ec69a;
+  --radius:20px;
+  --shadow:0 18px 50px rgba(0,0,0,.45);
+
+  --p-min:1.05rem;
+  --p-max:1.25rem;
+  --p-line:1.8;
+}
+
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+html,body{ overflow-x:hidden; }
+body{
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(1400px 900px at 0% -10%, #205063 0%, transparent 70%),
+    radial-gradient(1200px 800px at 120% 20%, #183a45 0%, transparent 65%),
+    linear-gradient(180deg, #16323c, #0f242c);
+  min-height:100vh;
+  line-height:1.65;
+}
+
+.container{ max-width:1200px; margin:0 auto; padding:0 20px; }
+
+/* =========================
+   2) Watermark ERPmedia (exact ca pe restul)
+   ========================= */
+.wm-erpmedia{
+  position:fixed; inset:0; display:grid; place-items:center; pointer-events:none; z-index:0;
+  font-family:Poppins, Inter, sans-serif; font-weight:900;
+  font-size:clamp(6rem, 15vw, 22rem);
+  background:linear-gradient(90deg, #e2c483, #4fb0c6, #7ec69a);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  opacity:.12; text-shadow:0 4px 20px rgba(0,0,0,.35);
+}
+
+/* =========================
+   3) HEADER (identic ca structură) + spațiu sus 1px
+   ========================= */
+header.site-header{
+  position:sticky; top:0; z-index:999;
+  margin-top:1px; /* cerut: spațiu sus 1px */
+  backdrop-filter: blur(10px);
+  background: linear-gradient(180deg, rgba(15,19,24,.85), rgba(15,19,24,.55));
+  border-bottom:1px solid #ffffff14;
+  box-shadow:0 8px 26px rgba(0,0,0,.35);
+}
+
+/* Nav bar (desktop) */
+.nav{
+  display:flex; align-items:center; justify-content:center;
+  padding:14px 0;
+}
+.nav-group ul{
+  display:flex; gap:16px; list-style:none; margin:0; padding:0;
+}
+.nav-group a{
+  color:var(--text); text-decoration:none; padding:10px 14px; border-radius:14px;
+  transition:.2s ease; font-weight:600; font-size:.95rem;
+}
+.nav-group a:hover{ background:#ffffff10; transform: translateY(-2px); }
+
+/* Butonul Contact – EXACT ca pe restul */
+.cta{
+  color:#1a1f25; background: linear-gradient(90deg, #e2c483, #b8944b);
+  border:0; box-shadow:0 10px 28px rgba(226,196,131,.18), 0 6px 18px rgba(184,148,75,.15);
+  border-radius:14px; font-weight:700;
+}
+.cta:hover{
+  background: linear-gradient(90deg, #f3da9a, #caa24c);
+  box-shadow:0 12px 28px rgba(226,196,131,.25), 0 8px 20px rgba(184,148,75,.2);
+  color:#0e1217;
+}
+
+/* ascundem brandul text din header – titlul e sub header (exact ca în referință) */
+.site-header .brand{ display:none !important; }
+
+/* Logo colț (mobil/tabletă) */
+.corner-logo{ display:none; }
+.corner-logo img{
+  width:40px; height:40px; object-fit:contain;
+  border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,.35);
+}
+
+/* HAMBURGER + DRAWER (un singur <span>, 3 linii desenate) */
+#nav-toggle{
+  position:absolute; width:1px; height:1px; overflow:hidden;
+  clip:rect(0 0 0 0); white-space:nowrap; border:0; padding:0; margin:-1px; opacity:0;
+}
+.hamburger{ display:none; }
+
+@media (max-width:980px){
+  header.site-header{ background:transparent !important; border-bottom:none !important; box-shadow:none !important; }
+  .nav{ padding:0 !important; min-height:0; }
+
+  .hamburger{
+    --bar-w:24px; --bar-h:2px; --gap:6px;
+    position: fixed !important; right:12px; top:12px; z-index:2147483003;
+    display:inline-flex; width:44px; height:44px; align-items:center; justify-content:center;
+    border-radius:12px; background: #1d3f4be6; border:1px solid rgba(226,196,131,.35);
+    box-shadow:0 6px 18px rgba(0,0,0,.25); cursor:pointer;
+  }
+  .hamburger::before, .hamburger::after, .hamburger span{
+    content:""; display:block; width:var(--bar-w); height:var(--bar-h);
+    background:#e2c483; border-radius:2px; transition: transform .28s ease, opacity .2s ease;
+    box-shadow:0 1px 0 rgba(0,0,0,.25);
+  }
+  .hamburger span{ margin: var(--gap) 0; }
+  .hamburger::before{ transform: translateY(calc(-1 * (var(--gap) + var(--bar-h)))); }
+  .hamburger::after{ transform: translateY(calc(var(--gap) + var(--bar-h))); }
+
+  nav.nav-group{
+    position: fixed; top:0; right:-100%; bottom:0; left:auto;
+    width:min(86vw, 420px); height:100svh; min-height:100vh;
+    background:#0f1c22 !important;
+    box-shadow:-16px 0 44px rgba(0,0,0,.65);
+    padding: calc(env(safe-area-inset-top,0px) + 76px) 18px 24px;
+    display:flex; flex-direction:column; z-index:2147483001; overflow-y:auto;
+    transition:right .32s cubic-bezier(.2,.8,.2,1);
+  }
+  nav.nav-group ul{ display:grid; gap:12px; margin:0; padding:0; list-style:none; }
+  nav.nav-group a{
+    display:block; padding:16px 16px; border-radius:14px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.14);
+    color: var(--text); font-weight:600; text-decoration:none; transition:.2s ease;
+  }
+  nav.nav-group a:hover{ background: rgba(255,255,255,.10); transform: translateY(-2px); }
+
+  /* Pagina curentă în drawer – evidențiere ca pe restul */
+  nav.nav-group a[aria-current="page"]{
+    background: rgba(255,255,255,.12);
+    border-color: rgba(255,255,255,.22);
+  }
+
+  /* Contact în drawer – arată ca butonul CTA de pe desktop */
+  nav.nav-group a.cta{
+    background: linear-gradient(90deg, #e2c483, #b8944b) !important;
+    border: 0 !important; color:#1a1f25 !important;
+    box-shadow: 0 10px 28px rgba(226,196,131,.18), 0 6px 18px rgba(184,148,75,.15) !important;
+  }
+
+  #nav-toggle:checked ~ label.hamburger::before{ transform: rotate(45deg); }
+  #nav-toggle:checked ~ label.hamburger span{ opacity:0; transform: translateX(8px); }
+  #nav-toggle:checked ~ label.hamburger::after{ transform: rotate(-45deg); }
+  #nav-toggle:checked ~ nav.nav-group{ right:0; }
+  #nav-toggle:checked ~ nav.nav-group::before{ content:""; position:fixed; inset:0; background: rgba(0,0,0,.55); z-index:-1; }
+  body:has(#nav-toggle:checked){ overflow:hidden; touch-action:none; }
+
+  .corner-logo{ display:inline-flex; position:fixed; left:12px; top:12px; z-index:2147483003; align-items:center; justify-content:center; }
+}
+
+/* =========================
+   4) Titlul site-ului sub header — EXACT ca pe restul
+   ========================= */
+.site-title{
+  display:flex; align-items:center; justify-content:center;
+  gap:14px; margin:30px auto 20px; text-align:center;
+}
+.site-title img{
+  width:64px; height:64px; object-fit:contain;
+  filter: drop-shadow(0 6px 16px rgba(0,0,0,.45));
+}
+.site-title span{
+  font-family:'Poppins',sans-serif; font-weight:900; /* identic, nu mai gros */
+  font-size:clamp(1.8rem, 1.2rem + 2vw, 2.6rem);
+  letter-spacing:.5px;
+  background: linear-gradient(90deg,#f3e3b8,#e2c483,#caa24c);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  text-shadow:0 2px 6px rgba(0,0,0,.25);
+}
+
+/* =========================
+   5) Elemente & secțiuni pagină (identice ca stil general)
+   ========================= */
+.section{ padding:70px 0; position:relative; z-index:1; }
+.section h1{
+  font-family:'Poppins',sans-serif; font-size:clamp(30px, 4.8vw, 56px);
+  line-height:1.08; margin:0 0 14px; letter-spacing:.2px;
+  background: linear-gradient(90deg, #f3e3b8, #c9d6e2);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  padding-left:.08em;
+}
+.section h1 .stroke{ -webkit-text-stroke:.6px #ffffff66; text-shadow:none; }
+.section h1::first-letter{ margin-left:-.08em; }
+
+.section h2{
+  font-family:'Poppins',sans-serif; font-size:clamp(26px, 3.4vw, 38px);
+  margin:0 0 12px; letter-spacing:.2px; color:#e6d6a7;
+}
+.subtitle{ color:var(--muted); margin-bottom:26px; }
+.lead{ font-size: clamp(1.05rem, 0.9rem + 0.9vw, 1.3rem); line-height: 1.85; }
+
+.ribbon{
+  display:inline-flex; gap:10px; align-items:center;
+  padding:8px 12px; border-radius:999px; font-weight:700;
+  background: linear-gradient(90deg, #25313c, #1f2a33);
+  color:#cfd8df; border:1px solid #ffffff1f; box-shadow:0 10px 25px rgba(0,0,0,.35);
+}
+.btn{
+  display:inline-flex; align-items:center; gap:10px;
+  padding:12px 18px; border-radius:16px; text-decoration:none; font-weight:700;
+  color:#10161d; background:#f5f7f9; transition:.2s ease;
+  border:1px solid #ffffff33; box-shadow:var(--shadow);
+}
+.btn:hover{ transform: translateY(-3px); }
+.btn.ghost{ background:transparent; color:var(--text); border:1px solid #ffffff33; }
+.btn.ghost:hover{ background:#ffffff10; }
+
+.grid{ display:grid; gap:20px; }
+.cards{ grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.card{
+  background: linear-gradient(180deg, var(--panel), var(--panel-soft));
+  border:1px solid #ffffff1f; border-radius:var(--radius);
+  padding:22px; box-shadow:0 12px 30px rgba(0,0,0,.35); position:relative; overflow:hidden;
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.card::after{
+  content:""; position:absolute; inset:-2px; border-radius:inherit; pointer-events:none;
+  background: radial-gradient(220px 140px at 10% 0%, #e2c4830e, transparent 60%),
+              radial-gradient(260px 180px at 90% 120%, #9bb4c90c, transparent 60%);
+  filter:blur(8px);
+}
+.card:hover{
+  transform: translateY(-6px);
+  box-shadow:0 22px 60px rgba(0,0,0,.45);
+  border-color:#e2c48333;
+}
+.list{ margin:12px 0 0; padding:0; list-style:none; }
+.list li{ display:flex; gap:10px; margin:8px 0; }
+
+/* Oferim */
+.offer-grid{ grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.offer h3{ margin:6px 0 8px; }
+
+/* Canale & tactici */
+.channel-grid{ grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+
+/* KPI */
+.panel{
+  background: linear-gradient(180deg, #141b24, #141b24cc);
+  border:1px solid #ffffff20; border-radius:var(--radius);
+  padding:24px; box-shadow:var(--shadow);
+  text-align:center;
+}
+.kpi-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:14px; margin-top:12px; }
+.kpi{
+  display:grid; place-items:center; padding:16px; border-radius:14px;
+  background:#ffffff0e; border:1px solid #ffffff24;
+}
+.kpi strong{ font-size:1.6rem; color:var(--primary); line-height:1; }
+.kpi span{ opacity:.9; }
+.note{ margin-top:10px; opacity:.75; }
+
+/* Proces */
+.steps{ grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.step{ position:relative; }
+.step .step-nr{ position:absolute; right:12px; top:12px; font-weight:900; }
+
+/* =========================
+   6) FOOTER (ca pe referință)
+   ========================= */
+.footer{ padding:0; background:transparent; border-top:none; }
+.footer-premium{
+  padding:50px 0 30px;
+  background: linear-gradient(180deg, rgba(15,19,24,.35), rgba(15,19,24,.85));
+  border-top:1px solid #ffffff14; color:var(--text); text-align:center;
+}
+.footer-title{
+  margin:0 0 6px; display:inline-flex; align-items:center; justify-content:center;
+  gap:10px; font-size:1.28rem; font-weight:900; letter-spacing:.2px; color:var(--primary);
+}
+.brand-logo-inline{
+  width:28px; height:28px; border-radius:8px; object-fit:contain; background:#0f1318; box-shadow:0 4px 12px rgba(0,0,0,.35);
+}
+.footer-brand{ margin-bottom:22px; }
+.footer-brand .mini{ margin:2px 0 0; opacity:.8; }
+
+.footer-nav{
+  display:flex; justify-content:center; flex-wrap:wrap; gap:16px; margin-bottom:20px;
+}
+.footer-nav a{
+  font-weight:600; font-size:.95rem; color:var(--text); opacity:.85; text-decoration:none; transition:.2s;
+}
+.footer-nav a:hover{ opacity:1; color:var(--primary); }
+
+.footer a, .footer a:visited{ color:var(--text); text-decoration:none; }
+
+.footer-bottom{
+  display:flex; flex-direction:column; gap:10px; align-items:center; justify-content:center;
+}
+.footer-bottom .contact a{
+  display:inline-flex; align-items:center; justify-content:center; padding:8px 14px; border-radius:999px;
+  font-weight:800; color:#1a1f25;
+  background:linear-gradient(90deg, var(--primary), #caa24c);
+  box-shadow:0 10px 24px rgba(226,196,131,.20); transition:.2s ease;
+}
+.footer-bottom .contact a:hover{
+  transform: translateY(-2px); box-shadow:0 12px 28px rgba(226,196,131,.28);
+}
+.footer-bottom .social{
+  display:flex; gap:10px; flex-wrap:wrap; justify-content:center; font-weight:700;
+}
+.footer-bottom .social a{
+  display:inline-flex; align-items:center; justify-content:center; padding:8px 12px; border-radius:999px;
+  background:#ffffff12; border:1px solid #ffffff1f; opacity:.9; transition:.2s ease;
+}
+.footer-bottom .social a:hover{
+  opacity:1; color:#e2c483; transform: translateY(-2px); box-shadow:0 8px 20px rgba(0,0,0,.25);
+}
+.footer-bottom .mini{ margin-top:6px; opacity:.6; font-size:.85rem; }
+
+/* =========================
+   7) Responsive (fin)
+   ========================= */
+@media (max-width:1200px){ .container{ padding:0 16px; } }
+@media (max-width:1024px){
+  .nav{ padding:12px 0; }
+  .nav-group ul{ gap:12px; }
+  .section{ padding:56px 0; }
+  .grid{ gap:16px; }
+}
+@media (max-width:760px){
+  .nav-group ul{ gap:6px; }
+  .nav-group a{ padding:8px 10px; }
+  .card{ padding:18px; }
+  .footer-brand{ flex-direction:column; }
+}
+/* Buton Contact (desktop) */
+.nav-group a.cta {
+  color: #1a1f25;
+  background: linear-gradient(90deg, #e2c483, #b8944b);
+  border-radius: 14px;
+  font-weight: 700;
+  box-shadow: 0 10px 28px rgba(226,196,131,.18),
+              0 6px 18px rgba(184,148,75,.15);
+  transition: background .25s ease, box-shadow .25s ease, transform .2s ease;
+}
+
+/* Hover / focus / active — menține vizibilitatea textului */
+.nav-group a.cta:hover,
+.nav-group a.cta:focus-visible,
+.nav-group a.cta:active {
+  color: #0e1217 !important;
+  background: linear-gradient(90deg, #f3da9a, #caa24c);
+  box-shadow: 0 12px 28px rgba(226,196,131,.25),
+              0 8px 20px rgba(184,148,75,.2);
+  transform: translateY(-2px);
+}
+/* Evidențiere meniu desktop pentru pagina curentă (alb, fără auriu) */
+.nav-group a[aria-current="page"]:not(.cta) {
+  color: var(--text);
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.28);
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.25), inset 0 0 0 1px rgba(255,255,255,.02);
+  text-shadow: 0 1px 0 rgba(0,0,0,.25);
+}
+
+/* Menține evidențierea și la hover/focus */
+.nav-group a[aria-current="page"]:not(.cta):hover,
+.nav-group a[aria-current="page"]:not(.cta):focus-visible {
+  color: var(--text);
+  background: rgba(255,255,255,0.18);
+  border-color: rgba(255,255,255,0.32);
+  transform: translateY(-2px);
+}
+
+/* (opțional) Dacă ai o regulă generică de hover care schimbă culoarea linkurilor,
+   te asiguri că nu afectează butonul activ: */
+.nav-group a:hover:not([aria-current="page"]) {
+  /* păstrează comportamentul tău existent aici */
+}
+/* ====== FIX mobil: dublu logo + poziția titlului sub meniu ====== */
+
+/* Desktop: păstrează logo-ul din titlu, ascunde corner-logo */
+@media (min-width: 981px){
+  .corner-logo { display: none !important; }
+  .site-title img { display: inline-block !important; }
+}
+
+/* Mobil/Tabletă: arată doar corner-logo; ascunde logo-ul din titlu */
+@media (max-width: 980px){
+  /* butonul hamburger și corner-logo stau sus, în colțuri */
+  .hamburger{
+    position: fixed !important;
+    top: 12px; right: 12px;
+    z-index: 2147483003;
+  }
+  .corner-logo{
+    display: inline-flex !important;
+    position: fixed !important;
+    top: 12px; left: 12px;
+    z-index: 2147483003;
+    align-items: center; justify-content: center;
+  }
+
+  /* ascundem logo-ul mare din .site-title ca să nu fie dublat */
+  .site-title img{
+    display: none !important;
+  }
+
+  /* împingem titlul sub buton + logo (44px buton + spațiu) */
+  .site-title{
+    margin: 64px auto 16px !important; /* ajustează la 60–72px dacă vrei mai sus/jos */
+    padding-top: 8px;
+    text-align: center;
+  }
+}

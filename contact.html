@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — BineAI</title>
+  <link rel="stylesheet" href="contact.css?v=3">
+  <meta name="description" content="Contactați echipa BineAI. Transformați obligația legală într-o poveste de bine.">
+</head>
+<body class="page-contact">
+
+<header class="site-header">
+  <div class="container nav">
+
+    <!-- Toggle mobil (drawer) -->
+    <input type="checkbox" id="nav-toggle" />
+    <label class="hamburger" for="nav-toggle" aria-label="Deschide meniul"><span></span></label>
+
+    <!-- Logo colț pe mobil -->
+    <a href="index.html" class="corner-logo" aria-label="ERPmedia">
+      <img src="images/logo-bineai.png" alt="ERPmedia Logo">
+    </a>
+
+    <!-- Navigație principală (desktop + drawer mobil) -->
+    <nav aria-label="Navigație principală" class="nav-group">
+      <ul class="nav-primary">
+        <li><a href="index.html">Acasă</a></li>
+        <li><a href="despre.html">Despre</a></li>
+        <li><a href="abonamente.html">Abonamente</a></li>
+        <li><a href="institutii.html">Instituții</a></li>
+        <li><a href="companii.html">Companii</a></li>
+        <li><a href="avantaje.html">Avantaje</a></li>
+        <li><a href="de-ce-noi.html">De ce noi?</a></li>
+        <li><a href="informatii-legale.html">Informații legale</a></li>
+        <li><a class="cta" href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+
+  </div>
+</header>
+
+<!-- Titlul mare sub header -->
+<div class="site-title">
+  <img src="images/logo-bineai.png" alt="ERPmedia Logo">
+  <span>ERPmedia • Unitate Protejată</span>
+</div>
+
+<main>
+  <section class="hero hero-contact">
+    <div class="container">
+      <h1>Contactați-ne</h1>
+      <p class="lead">Suntem aici să transformăm obligația legală într-o campanie cu suflet.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-grid">
+      <!-- Formular -->
+      <div class="contact-form">
+        <h2>Trimiteți-ne un mesaj</h2>
+        <form>
+          <label for="name">Nume</label>
+          <input type="text" id="name" name="name" placeholder="Numele dvs." required>
+
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="adresa@exemplu.com" required>
+
+          <label for="message">Mesaj</label>
+          <textarea id="message" name="message" rows="5" placeholder="Scrieți mesajul aici..." required></textarea>
+
+          <button type="submit" class="btn primary">Trimite</button>
+        </form>
+      </div>
+
+      <!-- Date de contact -->
+      <div class="contact-info">
+        <h2>Date de contact</h2>
+        <p><strong>Email:</strong> <a href="mailto:contact@bine.ai">contact@bine.ai</a></p>
+        <p><strong>Telefon:</strong> <a href="tel:+40123456789">+40 123 456 789</a></p>
+        <p><strong>Adresă:</strong> Str. Exemplului nr. 10, București</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact" class="footer footer-premium">
+  <div class="container">
+    <!-- Brand & descriere -->
+    <div class="footer-brand">
+      <h3 class="footer-title">
+        <img src="images/logo-bineai.png" alt="" class="brand-logo-inline" aria-hidden="true">
+        <span>ERPmedia</span>
+      </h3>
+      <p class="mini">Agenție de publicitate condusă de persoane cu dizabilități ajutate de AI • Unitate protejată</p>
+    </div>
+
+    <!-- Link-uri navigație -->
+    <nav class="footer-nav" aria-label="Linkuri utile">
+      <a href="index.html">Acasă</a>
+      <a href="despre.html">Despre</a>
+      <a href="abonamente.html">Abonamente</a>
+      <a href="institutii.html">Instituții</a>
+      <a href="companii.html">Companii</a>
+      <a href="avantaje.html">Avantaje</a>
+      <a href="de-ce-noi.html">De ce noi?</a>
+      <a href="informatii-legale.html">Informații legale</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+
+    <!-- Contact + social -->
+    <div class="footer-bottom">
+      <div class="contact">
+        <a href="mailto:contact@bine.ai">contact@bine.ai</a>
+      </div>
+      <div class="social">
+        <a href="#" aria-label="LinkedIn">LinkedIn</a>
+        <a href="#" aria-label="Facebook">Facebook</a>
+        <a href="#" aria-label="Instagram">Instagram</a>
+        <a href="#" aria-label="TikTok">TikTok</a>
+      </div>
+      <p class="mini">© 2025 ERPmedia. Toate drepturile rezervate.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
